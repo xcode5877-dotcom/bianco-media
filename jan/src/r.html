@@ -24,21 +24,22 @@ window.render=async t=>{let h='';
  if(t<1.5){ // door swallows the offer
   const e=486+594*Math.pow(p(t,.25,1.43),2.3);
   h+=big(620)+door(e)+bar(`<div>العرض كان لازم يتسكّر مبارح</div>`);
- }else if(t<3.72){ // closed, people knock
-  const ks=[2.0,2.24,2.48,3.0,3.24];let sh=0,rot=0;
-  for(const k of ks){const d=t-k;if(d>=0&&d<.22){sh=Math.sin(d*75)*13*Math.exp(-d*16);rot=sh/40}}
-  if(t<1.75){sh+=Math.sin((t-1.5)*60)*9*Math.exp(-(t-1.5)*14)}
-  const z=1.04+.03*p(t,1.5,3.72);
-  h+=`<div class="a f" style="transform:translate(${sh}px,${sh*.4}px) rotate(${rot*.3}deg) scale(${z})">${img('wood.jpg')}</div>`;
-  const pos=[[640,330,-6],[330,540,5],[600,770,-3]];
-  ks.slice(0,3).forEach((k,i)=>{if(t>=k){const a=back(p(t,k,k+.16));const again=ks[3+i]&&t>=ks[3+i]?1+.14*Math.exp(-(t-ks[3+i])*12):1;h+=`<div class="a k" style="left:${pos[i][0]-250}px;width:500px;text-align:center;top:${pos[i][1]}px;font-size:210px;line-height:1.1;transform:rotate(${pos[i][2]}deg) scale(${a*again});">دق</div>`}});
+ }else if(t<3.72){ // closed doors, warm light grows in the seam
+  const sh=t<1.75?Math.sin((t-1.5)*60)*9*Math.exp(-(t-1.5)*14):0, z=1.0+.07*p(t,1.5,3.72);
+  const g=io(p(t,1.95,3.72)),gap=34*g,X=401,L=.25+.75*g,on=p(t,1.9,2.2);
+  h+=`<div class="a f" style="background:#2a1a0e;transform:translate(${sh}px,0) scale(${z});transform-origin:${X}px 45%">
+   <div class="a" style="left:${X-gap-2}px;top:0;width:${gap+4}px;height:1920px;background:linear-gradient(to right,#FFE3AE,#FFF6E0 50%,#FFE3AE)"></div>
+   <div class="a" style="left:${-gap}px;top:0;width:${X}px;height:1920px;overflow:hidden"><img class="a f" src="wood.jpg" style="left:0"></div>
+   <div class="a" style="left:${X}px;top:0;width:${1080-X}px;height:1920px;overflow:hidden"><img class="a f" src="wood.jpg" style="left:${-X}px"></div>
+   <div class="a" style="left:${X-gap/2-420}px;top:0;width:840px;height:1920px;opacity:${on*L};mix-blend-mode:screen;background:linear-gradient(to right,rgba(255,196,110,0),rgba(255,196,110,.16) 30%,rgba(255,214,150,.58) 49%,rgba(255,214,150,.58) 51%,rgba(255,196,110,.16) 70%,rgba(255,196,110,0))"></div>
+  </div>`;
   const q=out(p(t,1.62,1.9));
-  h+=bar(`<div style="transform:translateY(${-150*q}px)">العرض كان لازم يتسكّر مبارح</div><div style="transform:translateY(${150*(1-q)}px)">بس ضلّيتوا تدقّوا علينا</div>`);
+  h+=bar(`<div style="transform:translateY(${-150*q}px)">العرض كان لازم يتسكّر مبارح</div><div style="transform:translateY(${150*(1-q)}px);font-size:56px">بس الطلب عليه ما وقف</div>`);
  }else if(t<R){
   const u=(t-3.72);const z=1+.05*u;
   h+=`<div class="a f" style="transform:scale(${z});transform-origin:60% 40%">${img(fr('d',u*30*1.0,40))}</div>`;
   const q=out(p(t,3.74,3.98));
-  h+=bar(`<div style="transform:translateY(${-150*q}px)">بس ضلّيتوا تدقّوا علينا</div><div style="transform:translateY(${150*(1-q)}px);font-size:62px">طيّب… فتحنا</div>`);
+  h+=bar(`<div style="transform:translateY(${-150*q}px)"><span style="font-size:56px">بس الطلب عليه ما وقف</span></div><div style="transform:translateY(${150*(1-q)}px);font-size:56px">فقرّرنا نفتحه من جديد</div>`);
  }else if(t<F0+.0){
   const e=1080-1230*io(p(t,R-.12,R+.62));
   const a1=out(p(t,R+.25,R+.6)),a2=back(p(t,R+.42,R+.72)),st=io(p(t,R+.95,R+1.2)),a3=out(p(t,R+1.15,R+1.45));

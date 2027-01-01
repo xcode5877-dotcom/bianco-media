@@ -24,7 +24,9 @@ def slide(d):
     n=int(d*SR);t=np.linspace(0,1,n); return norm(bp(rng.normal(size=n),140,900)*(.25+.75*t**1.5)*(1+.25*np.sin(2*np.pi*23*t*d)))
 B=.4878;R=5.0;F0=R+5*B;F1=F0+8*B
 add(slide(1.2),.24,.30,-.1); add(thunk(),1.44,1.0); add(wood(230),1.45,.5)
-for k,g in((2.0,.85),(2.24,.8),(2.48,.95),(3.0,.85),(3.24,1.0)): add(wood(185+rng.uniform(-8,8)),k,g*1.9,.1)
+d=1.75;t_=np.arange(int(d*SR))/SR;u=t_/d
+sw=sum(a*np.sin(2*np.pi*f*t_*(1+.0015*np.sin(2*np.pi*.7*t_+f))) for f,a in((220,.5),(330,.45),(440,.5),(660,.3),(880,.2),(1320,.1)))*u**2.2
+add(norm(sw+bp(rng.normal(size=len(t_)),2500,7000)*u**3*.9)*np.minimum(1,(d-t_)/.05),1.98,.42)
 add(whoosh(.3),1.58,.28); add(whoosh(.42),3.55,.55); add(wood(260),3.73,.5)
 add(whoosh(.8,.5,200,4200),R-.25,.75); add(thunk(),R+.44,.75); add(pop(430),R+.44,.35); add(whoosh(.25,.6,1200,6000),R+.95,.4); add(pop(600),R+1.18,.4)
 for i in range(4): add(whoosh(.42,.5),F0+i*2*B-.12,.62,[-.3,.3,-.3,.3][i]); add(wood(200+15*i),F0+i*2*B+.2,.55)
