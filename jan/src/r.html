@@ -9,7 +9,7 @@ body{margin:0}#s{position:relative;width:1080px;height:1920px;overflow:hidden;ba
 #bar .t{position:relative;flex:1;height:150px}#bar .t div{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#F4F0E8;font-size:50px;font-weight:700;white-space:nowrap}
 .k{color:#F4F0E8;font-weight:900;text-shadow:0 4px 24px rgba(30,18,8,.55)}
 .c{left:0;width:1080px;text-align:center;white-space:nowrap}
-.cap{color:#fff;font-weight:900;font-size:92px;line-height:1.25;text-shadow:0 3px 26px rgba(20,14,10,.75),0 1px 5px rgba(20,14,10,.5)}
+.cap{color:#fff;font-weight:900;font-size:112px;line-height:1.22;text-shadow:0 3px 26px rgba(20,14,10,.75),0 1px 5px rgba(20,14,10,.5)}
 .grad{left:0;top:980px;width:1080px;height:940px;background:linear-gradient(to bottom,rgba(43,34,29,0),rgba(43,34,29,.62))}
 </style><div id=s></div><script>
 const S=document.getElementById('s'),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),p=(t,a,b)=>cl((t-a)/(b-a)),out=x=>1-Math.pow(1-x,3),io=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,back=x=>{const c=1.5;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
@@ -24,39 +24,40 @@ window.render=async t=>{let h='';
  if(t<1.5){ // door swallows the offer
   const e=486+594*Math.pow(p(t,.25,1.43),2.3);
   h+=big(620)+door(e)+bar(`<div>العرض كان لازم يتسكّر مبارح</div>`);
- }else if(t<3.72){ // closed doors, warm light grows in the seam
-  const sh=t<1.75?Math.sin((t-1.5)*60)*9*Math.exp(-(t-1.5)*14):0, z=1.0+.07*p(t,1.5,3.72);
-  const g=io(p(t,1.95,3.72)),gap=34*g,X=401,L=.25+.75*g,on=p(t,1.9,2.2);
-  h+=`<div class="a f" style="background:#2a1a0e;transform:translate(${sh}px,0) scale(${z});transform-origin:${X}px 45%">
-   <div class="a" style="left:${X-gap-2}px;top:0;width:${gap+4}px;height:1920px;background:linear-gradient(to right,#FFE3AE,#FFF6E0 50%,#FFE3AE)"></div>
-   <div class="a" style="left:${-gap}px;top:0;width:${X}px;height:1920px;overflow:hidden"><img class="a f" src="wood.jpg" style="left:0"></div>
-   <div class="a" style="left:${X}px;top:0;width:${1080-X}px;height:1920px;overflow:hidden"><img class="a f" src="wood.jpg" style="left:${-X}px"></div>
-   <div class="a" style="left:${X-gap/2-420}px;top:0;width:840px;height:1920px;opacity:${on*L};mix-blend-mode:screen;background:linear-gradient(to right,rgba(255,196,110,0),rgba(255,196,110,.16) 30%,rgba(255,214,150,.58) 49%,rgba(255,214,150,.58) 51%,rgba(255,196,110,.16) 70%,rgba(255,196,110,0))"></div>
-  </div>`;
-  const q=out(p(t,1.62,1.9));
-  h+=bar(`<div style="transform:translateY(${-150*q}px)">العرض كان لازم يتسكّر مبارح</div><div style="transform:translateY(${150*(1-q)}px);font-size:56px">بس الطلب عليه ما وقف</div>`);
+ }else if(t<3.72){ // slam, words on the beat, doors burst
+  const W=[[R-6*B,'بس',330],[R-5*B,'الطلب',300],[R-4*B,'ما وقف',258]],BU=R-3*B;
+  let sx=0,sy=0;const hit=(k,A)=>{const d=t-k;if(d>=0&&d<.4){sx+=Math.sin(d*95)*A*Math.exp(-d*13);sy+=Math.cos(d*83)*A*.7*Math.exp(-d*13)}};
+  hit(1.5,34);W.forEach(w=>hit(w[0],22));
+  const ru=p(t,R-4*B+.1,BU);sx+=Math.sin(t*210)*9*ru;sy+=Math.sin(t*173+1)*6*ru;
+  const br=Math.pow(p(t,BU,BU+.17),1.4),gap=(t<W[0][0]?0:5+9*p(t,W[0][0],W[0][0]+.1)+10*p(t,W[1][0],W[1][0]+.1)+14*p(t,W[2][0],W[2][0]+.1))+900*br,X=401,L=cl(gap/36);
+  const z=1.06+.05*p(t,1.5,3.5),bl=br>0?`filter:blur(${16*br}px)`:'';
+  h+=`<div class="a f" style="background:#FFF1D2"></div><div class="a f" style="transform:translate(${sx}px,${sy}px) scale(${z});transform-origin:${X}px 45%">
+   <div class="a" style="left:-60px;top:-60px;width:${X+60-gap}px;height:2040px;overflow:hidden;${bl}"><img class="a f" src="wood.jpg" style="left:60px;top:60px"></div>
+   <div class="a" style="left:${X+gap*.55}px;top:-60px;width:${1140-X}px;height:2040px;overflow:hidden;${bl}"><img class="a f" src="wood.jpg" style="left:${-X}px;top:60px"></div>
+   ${gap>0&&br<1?`<div class="a" style="left:${X-gap*.25-460}px;top:-60px;width:920px;height:2040px;opacity:${L*(1-br)};mix-blend-mode:screen;background:linear-gradient(to right,rgba(255,196,110,0),rgba(255,196,110,.2) 30%,rgba(255,214,150,.62) 49%,rgba(255,214,150,.62) 51%,rgba(255,196,110,.2) 70%,rgba(255,196,110,0))"></div>`:''}</div>`;
+  W.forEach((w,i)=>{const e=i<2?W[i+1][0]:BU+.1;if(t>=w[0]-.001&&t<e){const q=out(p(t,w[0],w[0]+.11));h+=`<div class="a c" style="top:620px;font-size:${w[2]}px;font-weight:900;line-height:1.3;color:#FFF8EA;text-shadow:0 8px 40px rgba(40,22,8,.75),0 2px 8px rgba(40,22,8,.6);transform:translate(${sx}px,${sy}px) scale(${1.55-.55*q});opacity:${p(t,w[0]-.001,w[0]+.04)}">${w[1]}</div>`}});
+  const q=p(t,1.72,1.92);if(q<1)h+=bar(`<div>العرض كان لازم يتسكّر مبارح</div>`,1-q*q);
  }else if(t<R){
-  const u=(t-3.72);const z=1+.05*u;
-  h+=`<div class="a f" style="transform:scale(${z});transform-origin:60% 40%">${img(fr('d',u*30*1.0,40))}</div>`;
-  const q=out(p(t,3.74,3.98));
-  h+=bar(`<div style="transform:translateY(${-150*q}px)"><span style="font-size:56px">بس الطلب عليه ما وقف</span></div><div style="transform:translateY(${150*(1-q)}px);font-size:56px">فقرّرنا نفتحه من جديد</div>`);
+  const u=t-3.72,q=out(p(t,3.72,3.95)),sk=Math.sin(u*90)*12*Math.exp(-u*14);
+  h+=`<div class="a f" style="transform:translateX(${sk}px) scale(${1.14-.1*q+.04*u});transform-origin:60% 40%">${img(fr('d',u*36,40))}</div><div class="a f" style="background:#FFF1D2;opacity:${1-p(t,3.72,3.86)}"></div>`;
+  h+=bar(`<div style="font-size:56px">فقرّرنا نفتحه من جديد</div>`,q);
  }else if(t<F0+.0){
-  const e=1080-1230*io(p(t,R-.12,R+.62));
-  const a1=out(p(t,R+.25,R+.6)),a2=back(p(t,R+.42,R+.72)),st=io(p(t,R+.95,R+1.2)),a3=out(p(t,R+1.15,R+1.45));
+  const e=1080-1230*io(p(t,R-.1,R+.42)),sd=t-(R+.4878),sk=sd>0?Math.sin(sd*95)*26*Math.exp(-sd*12):0;
+  const a1=out(p(t,R+.15,R+.36)),a2=t<R+.36?0:2.1-1.1*Math.pow(p(t,R+.36,R+.4878),2),st=io(p(t,R+.95,R+1.2)),a3=out(p(t,R+1.15,R+1.45));
   h+=`<div class="a c" style="top:430px;opacity:${a1}"><span style="position:relative;font-size:70px;font-weight:600;color:#6A4B35">لحد 31/12<i style="position:absolute;right:-14px;top:52%;height:9px;border-radius:5px;background:#DCBB75;width:${st*112}%"></i></span></div>
   <div class="a c" style="top:590px;font-size:120px;font-weight:700;line-height:1.1;opacity:${a1}">خصم</div>
-  <div class="a c" style="top:690px;font-size:430px;font-weight:900;line-height:1.1;color:#8B6A4F;direction:ltr;transform:scale(${a2})">15%</div>
+  <div class="a c" style="top:690px;font-size:480px;font-weight:900;line-height:1.1;color:#8B6A4F;direction:ltr;opacity:${a2?1:0};transform:translate(${sk}px,${sk*.5}px) scale(${a2||1})">15%</div>
   <div class="a c" style="top:1190px;font-size:98px;font-weight:900;line-height:1.3;opacity:${a3};transform:translateY(${40*(1-a3)}px)">مكمّل بالسنة الجديدة</div>`;
   h+=door(e);
  }else if(t<F1){
-  const d=B*2,i=Math.min(3,Math.floor((t-F0)/d)),u=t-F0-i*d,C=[['a',34],['b',36],['c',37],['e',37]];
-  const s=io(p(u,0,.26)),x=-1080*(1-s),bl=s<1?`filter:blur(${Math.sin(s*3.14)*14}px)`:'';
-  if(i==0&&s<1)h+=`<div class="a f" style="left:${1080*s}px;background:#EFE3D1"></div>`;
-  if(i>0&&s<1)h+=img(fr(C[i-1][0],d*30+u*30,C[i-1][1]),1080*s,bl);
-  h+=img(fr(C[i][0],u*30,C[i][1]),x,bl);
+  const C=[['a',34,0,1],['g',30,1,1],['b',36,2,2],['h',33,4,1],['c',37,5,1],['e',37,6,2]];let i=0;C.forEach((c,k)=>{if(t-F0>=c[2]*B)i=k});
+  const u=t-F0-C[i][2]*B,s=io(p(u,0,.2)),dir=i%2?1:-1,x=dir*1080*(1-s),bl=s<1?`filter:blur(${Math.sin(s*3.14)*20}px)`:'';
+  if(i==0&&s<1)h+=`<div class="a f" style="background:#EFE3D1"></div>`;
+  if(i>0&&s<1)h+=img(fr(C[i-1][0],C[i-1][3]*B*33+u*30,C[i-1][1]),-dir*1080*s,bl);
+  const fc=C[i][3]>1?32:42;h+=img(fr(C[i][0],u*fc,C[i][1]),x,bl);
   h+=`<div class="a grad"></div>`;
-  const g=i<2?0:1,tt=t-F0-g*2*d,a=out(p(tt,.12,.4));
-  h+=`<div class="a c cap" style="top:1170px;opacity:${a};transform:translateY(${44*(1-a)}px)">${g?'من منجرتنا<br>لبيتكم':'نفس الخصم<br>والتصميم مجاني'}</div>`;
+  const g=i<3?0:1,tt=t-F0-g*4*B,a=out(p(tt,.05,.2));
+  h+=`<div class="a c cap" style="top:1120px;opacity:${a};transform:scale(${1.3-.3*a})">${g?'من منجرتنا<br>لبيتكم':'نفس الخصم<br>والتصميم مجاني'}</div>`;
   h+=`<div class="a c" style="top:270px;opacity:${out(p(t,F0+.2,F0+.5))}"><span style="background:#F4F0E8;border-radius:40px;padding:8px 34px 12px;font-size:40px;font-weight:700">من شغلنا · يركا</span></div>`;
  }else{
   const u=t-F1,e=1080-900*io(p(u,0,.6)),A=(a)=>{const q=out(p(u,a,a+.35));return `opacity:${q};transform:translateY(${36*(1-q)}px)`};
