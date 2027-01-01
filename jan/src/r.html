@@ -1,0 +1,77 @@
+<!doctype html><meta charset=utf-8><style>
+@font-face{font-family:Cairo;font-weight:200 1000;src:url(file:///tmp/x_fontsource-variable-cairo-6.0.0.tgz/package/files/cairo-arabic-wght-normal.woff2);unicode-range:U+0600-06FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:Cairo;font-weight:200 1000;src:url(file:///tmp/x_fontsource-variable-cairo-6.0.0.tgz/package/files/cairo-latin-wght-normal.woff2);unicode-range:U+0000-00FF,U+2013,U+2026}
+body{margin:0}#s{position:relative;width:1080px;height:1920px;overflow:hidden;background:#EFE3D1;font-family:Cairo;color:#2B221D;direction:rtl}
+.a{position:absolute}.f{left:0;top:0;width:1080px;height:1920px}.h{display:none}
+.sh{width:120px;height:1920px;top:0;background:linear-gradient(to right,rgba(43,34,29,.42),rgba(43,34,29,.12) 40%,rgba(43,34,29,0))}
+#bar{left:0;top:1330px;width:1080px;height:150px;display:flex;background:#3B2D22;overflow:hidden}
+#bar .g{box-sizing:border-box;padding:0 54px 0 40px;height:150px;display:flex;align-items:center;background:#DCBB75;font-size:64px;font-weight:900;white-space:nowrap}
+#bar .t{position:relative;flex:1;height:150px}#bar .t div{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#F4F0E8;font-size:50px;font-weight:700;white-space:nowrap}
+.k{color:#F4F0E8;font-weight:900;text-shadow:0 4px 24px rgba(30,18,8,.55)}
+.c{left:0;width:1080px;text-align:center;white-space:nowrap}
+.cap{color:#fff;font-weight:900;font-size:92px;line-height:1.25;text-shadow:0 3px 26px rgba(20,14,10,.75),0 1px 5px rgba(20,14,10,.5)}
+.grad{left:0;top:980px;width:1080px;height:940px;background:linear-gradient(to bottom,rgba(43,34,29,0),rgba(43,34,29,.62))}
+</style><div id=s></div><script>
+const S=document.getElementById('s'),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),p=(t,a,b)=>cl((t-a)/(b-a)),out=x=>1-Math.pow(1-x,3),io=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,back=x=>{const c=1.5;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const fr=(c,i,n)=>`f/${c}${String(cl(Math.round(i)+1,1,n)).padStart(3,'0')}.jpg`;
+const img=(src,x=0,ex='')=>`<img class="a f" src="${src}" style="left:${x}px;${ex}">`;
+// door whose free edge sits at x=edge
+const door=e=>`<div class="a sh" style="left:${e}px"></div><img class="a" src="doorwide.jpg" style="left:${e-1080}px;top:0;width:1080px;height:1920px">`;
+const bar=(txt,a=1)=>`<div class="a" id=bar style="transform:translateX(${(1-a)*1080}px)"><div class=g>خبر عاجل</div><div class=t>${txt}</div></div>`;
+const R=5.0,B=.4878,F0=R+B*5,F1=F0+B*8;
+window.render=async t=>{let h='';
+ const big=(y,o=1,s=1)=>`<div class="a" style="right:64px;top:${y}px;opacity:${o}"><div style="font-size:92px;font-weight:700;line-height:1.1">خصم</div><div style="font-size:236px;font-weight:900;line-height:1.1;direction:ltr;text-align:right;color:#8B6A4F">15%</div></div>`;
+ if(t<1.5){ // door swallows the offer
+  const e=486+594*Math.pow(p(t,.25,1.43),2.3);
+  h+=big(620)+door(e)+bar(`<div>العرض كان لازم يتسكّر مبارح</div>`);
+ }else if(t<3.72){ // closed, people knock
+  const ks=[2.0,2.24,2.48,3.0,3.24];let sh=0,rot=0;
+  for(const k of ks){const d=t-k;if(d>=0&&d<.22){sh=Math.sin(d*75)*13*Math.exp(-d*16);rot=sh/40}}
+  if(t<1.75){sh+=Math.sin((t-1.5)*60)*9*Math.exp(-(t-1.5)*14)}
+  const z=1.04+.03*p(t,1.5,3.72);
+  h+=`<div class="a f" style="transform:translate(${sh}px,${sh*.4}px) rotate(${rot*.3}deg) scale(${z})">${img('wood.jpg')}</div>`;
+  const pos=[[640,330,-6],[330,540,5],[600,770,-3]];
+  ks.slice(0,3).forEach((k,i)=>{if(t>=k){const a=back(p(t,k,k+.16));const again=ks[3+i]&&t>=ks[3+i]?1+.14*Math.exp(-(t-ks[3+i])*12):1;h+=`<div class="a k" style="left:${pos[i][0]-250}px;width:500px;text-align:center;top:${pos[i][1]}px;font-size:210px;line-height:1.1;transform:rotate(${pos[i][2]}deg) scale(${a*again});">دق</div>`}});
+  const q=out(p(t,1.62,1.9));
+  h+=bar(`<div style="transform:translateY(${-150*q}px)">العرض كان لازم يتسكّر مبارح</div><div style="transform:translateY(${150*(1-q)}px)">بس ضلّيتوا تدقّوا علينا</div>`);
+ }else if(t<R){
+  const u=(t-3.72);const z=1+.05*u;
+  h+=`<div class="a f" style="transform:scale(${z});transform-origin:60% 40%">${img(fr('d',u*30*1.0,40))}</div>`;
+  const q=out(p(t,3.74,3.98));
+  h+=bar(`<div style="transform:translateY(${-150*q}px)">بس ضلّيتوا تدقّوا علينا</div><div style="transform:translateY(${150*(1-q)}px);font-size:62px">طيّب… فتحنا</div>`);
+ }else if(t<F0+.0){
+  const e=1080-1230*io(p(t,R-.12,R+.62));
+  const a1=out(p(t,R+.25,R+.6)),a2=back(p(t,R+.42,R+.72)),st=io(p(t,R+.95,R+1.2)),a3=out(p(t,R+1.15,R+1.45));
+  h+=`<div class="a c" style="top:430px;opacity:${a1}"><span style="position:relative;font-size:70px;font-weight:600;color:#6A4B35">لحد 31/12<i style="position:absolute;right:-14px;top:52%;height:9px;border-radius:5px;background:#DCBB75;width:${st*112}%"></i></span></div>
+  <div class="a c" style="top:590px;font-size:120px;font-weight:700;line-height:1.1;opacity:${a1}">خصم</div>
+  <div class="a c" style="top:690px;font-size:430px;font-weight:900;line-height:1.1;color:#8B6A4F;direction:ltr;transform:scale(${a2})">15%</div>
+  <div class="a c" style="top:1190px;font-size:98px;font-weight:900;line-height:1.3;opacity:${a3};transform:translateY(${40*(1-a3)}px)">مكمّل بالسنة الجديدة</div>`;
+  h+=door(e);
+ }else if(t<F1){
+  const d=B*2,i=Math.min(3,Math.floor((t-F0)/d)),u=t-F0-i*d,C=[['a',34],['b',36],['c',37],['e',37]];
+  const s=io(p(u,0,.26)),x=-1080*(1-s),bl=s<1?`filter:blur(${Math.sin(s*3.14)*14}px)`:'';
+  if(i==0&&s<1)h+=`<div class="a f" style="left:${1080*s}px;background:#EFE3D1"></div>`;
+  if(i>0&&s<1)h+=img(fr(C[i-1][0],d*30+u*30,C[i-1][1]),1080*s,bl);
+  h+=img(fr(C[i][0],u*30,C[i][1]),x,bl);
+  h+=`<div class="a grad"></div>`;
+  const g=i<2?0:1,tt=t-F0-g*2*d,a=out(p(tt,.12,.4));
+  h+=`<div class="a c cap" style="top:1170px;opacity:${a};transform:translateY(${44*(1-a)}px)">${g?'من منجرتنا<br>لبيتكم':'نفس الخصم<br>والتصميم مجاني'}</div>`;
+  h+=`<div class="a c" style="top:270px;opacity:${out(p(t,F0+.2,F0+.5))}"><span style="background:#F4F0E8;border-radius:40px;padding:8px 34px 12px;font-size:40px;font-weight:700">من شغلنا · يركا</span></div>`;
+ }else{
+  const u=t-F1,e=1080-900*io(p(u,0,.6)),A=(a)=>{const q=out(p(u,a,a+.35));return `opacity:${q};transform:translateY(${36*(1-q)}px)`};
+  const e2=180;
+  // closing door passes over the last shot then rests ajar
+  h+=`<div class="a" style="left:180px;width:900px;top:0;height:1920px;text-align:center">
+  <div class="a" style="left:300px;top:400px;width:300px;height:212px;border-radius:28px;background:#3B2D22;display:flex;align-items:center;justify-content:center;${A(.35)}"><img src="logo.png" style="width:222px"></div>
+  <div class="a" style="left:0;width:900px;top:690px;font-size:100px;font-weight:900;line-height:1.25;white-space:nowrap;${A(.48)}">الباب لسا مفتوح</div>
+  <div class="a" style="left:0;width:900px;top:840px;font-size:58px;font-weight:700;color:#7A5A41;white-space:nowrap;${A(.6)}">خصم 15% على مطابخ بيانكو</div>
+  <div class="a" style="left:180px;width:540px;top:1000px;height:140px;border-radius:70px;background:#2B221D;color:#F4F0E8;font-size:62px;font-weight:900;display:flex;align-items:center;justify-content:center;gap:22px;${A(.78)}">احجز موعدك <svg width="54" height="40" viewBox="0 0 54 40" fill="none" stroke="#DCBB75" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M50 20H6M22 4L6 20l16 16"/></svg></div>
+  <div class="a" style="left:0;width:900px;top:1190px;font-size:76px;font-weight:900;direction:ltr;${A(.95)}">054-8888857</div>
+  <div class="a" style="left:0;width:900px;top:1310px;font-size:46px;font-weight:600;${A(1.05)}">معرض بيانكو · يركا</div></div>`;
+  h+=door(e);
+ }
+ S.innerHTML=h;await Promise.all([...S.querySelectorAll('img')].map(i=>i.decode()));};
+</script>
+<script>const _r=window.render;window.render=async t=>{if(t!==99)return _r(t);
+S.innerHTML=door(430)+`<div class="a" style="right:56px;top:560px;width:560px;text-align:right"><div style="font-size:110px;font-weight:700;line-height:1.1">خصم</div><div style="font-size:262px;font-weight:900;line-height:1.1;direction:ltr;color:#8B6A4F;margin-right:-8px">15%</div><div style="font-size:112px;font-weight:900;line-height:1.3;white-space:nowrap">لسا مكمّل</div></div><div class="a" style="right:56px;top:330px;width:240px;height:170px;border-radius:24px;background:#3B2D22;display:flex;align-items:center;justify-content:center"><img src="logo.png" style="width:178px"></div>`+bar('<div>بمناسبة السنة الجديدة</div>');
+await Promise.all([...S.querySelectorAll('img')].map(i=>i.decode()))}</script>
